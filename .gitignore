@@ -1,0 +1,26 @@
+# 编译产出
+*.o
+*.obj
+*.exe
+*.out
+*.dll
+*.lib
+*.a
+*.so
+*.dylib
+*.pdb
+*.ilk
+
+# CMake / Make
+build/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+
+# VSCode、IDE
+.vscode/
+.idea/
+*.user
+
+# 系统垃圾
+.DS_Store
