@@ -1,2 +1,7 @@
 #include<bits/stdc++.h>
-using namespace std;
+#include"Snake.hpp"
+int main()
+{
+    Game g;
+    g.Draw();
+}
