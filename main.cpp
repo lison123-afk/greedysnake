@@ -3,5 +3,5 @@
 int main()
 {
     Game g;
-    g.Draw();
+    g.Run();
 }

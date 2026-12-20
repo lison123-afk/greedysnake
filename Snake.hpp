@@ -19,13 +19,19 @@ struct Position{
 class Game{
     private:
     Gameconfig cfg;
-    vector<Position>snake;
+    deque<Position>snake;
     Position food;
     Dir dir;
     bool gameover=false;
+    int speed;
+    void HandleInput();
+    void Init();
+    void Move();
+    
     public:
     Game();
     void Draw();
+    void Run();
     
     
 };
