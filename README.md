@@ -4,15 +4,13 @@
 
 **编译**：VS Code 打开本目录，任意 `.cpp` 点 Run Code（`Ctrl+Alt+N`）；或 `g++ main.cpp Snake.cpp -o snake.exe && .\snake.exe`。Code Runner 已配 `*.cpp` 全量编译。
 
-## Week1
 
-搭起三文件工程和最小的 `Game` 类，让屏幕上出现静态画面。
+## 当前注意事项
 
-1. **三文件骨架**：`Snake.hpp` / `Snake.cpp` / `main.cpp` 建立，`main` 里 `Game g; g.Draw();` 跑通"两个 `.cpp` 一起编译"。
-2. **地基类型**：`Gameconfig`（12×20）、`enum class Dir`（四方向）、`Position`（x/y）——后五周不变。
-3. **Game 类雏形**：成员 `cfg / snake / food / dir / gameover` 就位，方法 `Game()` 与 `Draw()`。
-4. **静态边框**：`Draw()` 双层循环打印 `#` 边框，程序能编译运行看到画面。
-
-> 当前：边框已画出；"框里一条不动的 3 节蛇"还没加。边框目前是竖版 20×12（x/y 与宽高对调），待改横版。
+1. **方向只支持箭头键**（↑↓←→），暂不支持 WASD，按 WASD 无反应是正常的。
+2. **按键前先点一下运行窗口**：VS Code 终端默认没有焦点，鼠标点一下窗口按键才生效。
+3. **死亡逻辑还没写**：不判撞墙、不判撞自己，蛇会直接穿出边框；`food` 和 `score` 也还没用上，留到 Week3。
+4. **改完代码要重新编译**再运行，否则跑的还是旧 `snake.exe`。
+5. **每帧会清屏**：`Draw()` 开头有 `system("cls")`，避免画面叠加。
 
 详细踩坑见 `踩坑记录.md`。
