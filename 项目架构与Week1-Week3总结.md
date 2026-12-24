@@ -1,4 +1,4 @@
-# 贪吃蛇 Week1 / Week2 更新清单
+# 贪吃蛇 Week1 / Week2 / Week3 更新清单
 
 架构：main.cpp 调用 Game；Game 声明在 Snake.hpp，实现在 Snake.cpp。
 
@@ -16,4 +16,13 @@
 - `Draw()`：改横版 12x20，用 `char ch` 简化，开头加 `system("cls")` 清屏。
 - `Run()`：while 循环串起输入、移动、绘制、Sleep；main 改调 `g.Run()`。
 
-当前：蛇匀速前进、方向键可转弯；食物和碰撞留给 Week3。
+## Week3 食物与计分
+
+- `Spawnfood()`：`rand()%(width-2)+2` 在边框内随机生成 `food`，用 do while 避开蛇身。
+- `Init()`：补 `score = 0`，调用 `Spawnfood()` 生成首个食物；构造函数加 `srand(time(nullptr))` 播种。
+- `Draw()`：把 `food` 画成 `*`。
+- `Checkfood()`：蛇头碰到食物则 `score += 10` 并重生成；否则 `pop_back()` 删尾维持长度。
+- `Move()`：删掉 `pop_back()`，删尾权只留 `Checkfood`。
+- `Run()`：`Move()` 后调 `Checkfood()`，再 `Draw()`。
+
+当前：蛇能吃食物、变长、加分；死亡判定和重开留给 Week4。

@@ -2,7 +2,7 @@
 #include<conio.h>
 #include"Snake.hpp"
 #include<windows.h>
-Game::Game(){Init();}
+Game::Game(){srand(time(nullptr));Init();}
 void Game::Draw(){
     system("cls");
     for(int y=1;y<=cfg.height;y++)
@@ -11,6 +11,10 @@ void Game::Draw(){
         {   char ch=' ';
             if(x==1 or x==cfg.width or y==1 or y==cfg.height)
                 ch='#';
+                else if(food.x==x and food.y==y)
+                {
+                    ch='*';
+                }
             else{
                 for(auto &body:snake)
                 {
@@ -62,6 +66,34 @@ if(_kbhit())
 }
 
 }
+void Game::Spawnfood()
+{
+bool onsnake;
+do{
+    food.x=rand()%(cfg.width-2)+2;
+    food.y=rand()%(cfg.height-2)+2;
+    onsnake=false;
+    for(auto body:snake)
+    {
+        if(food.x==body.x and food.y==body.y)
+        {
+            onsnake=true;
+            break;
+        }
+    }
+}while(onsnake);
+}
+void Game::Checkfood()
+{
+    if(snake.front().x==food.x and snake.front().y==food.y)
+    {
+        score+=10;
+        Spawnfood();
+    }
+    else{
+        snake.pop_back();
+    }
+}
 void Game::Init()
 {
 snake.clear();
@@ -71,6 +103,8 @@ snake.push_back({3,3});
 dir=Dir::Right;
 speed=150;
 gameover=false;
+score=0;
+Spawnfood();
 }
 void Game::Move()
 {
@@ -83,7 +117,7 @@ void Game::Move()
       case Dir::Right:head.x++;break;
     }
     snake.push_front(head);
-    snake.pop_back();
+   
 }
 void Game::Run()
 {
@@ -91,7 +125,9 @@ void Game::Run()
     {
         HandleInput();
         Move();
+        Checkfood();
         Draw();
         Sleep(speed);
     }
 }
+

@@ -24,7 +24,10 @@ class Game{
     Dir dir;
     bool gameover=false;
     int speed;
+    int score;
     void HandleInput();
+    void Spawnfood();
+    void Checkfood();
     void Init();
     void Move();
     
