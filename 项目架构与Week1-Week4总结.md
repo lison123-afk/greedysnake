@@ -1,4 +1,4 @@
-# 贪吃蛇 Week1 / Week2 / Week3 更新清单
+# 贪吃蛇 Week1 / Week2 / Week3 / Week4 更新清单
 
 架构：main.cpp 调用 Game；Game 声明在 Snake.hpp，实现在 Snake.cpp。
 
@@ -25,4 +25,12 @@
 - `Move()`：删掉 `pop_back()`，删尾权只留 `Checkfood`。
 - `Run()`：`Move()` 后调 `Checkfood()`，再 `Draw()`。
 
-当前：蛇能吃食物、变长、加分；死亡判定和重开留给 Week4。
+## Week4 死亡判定与重开
+
+- `Checkdead()`：蛇头越出内部区域（`<=1` 或 `>=width/height`）或撞到身体（遍历从下标 1 起）则 `gameover=true`。
+- `Run()`：改 `while(true)` + `if(gameover)` 死亡分支；阻塞 `_getch()` 等按键，按 R 调 `Init()` 重开，其他键 `return` 退出。
+- `Run()`：正常分支在 `Checkdead()` 后加 `if(gameover) continue;`，判死即跳过本帧 `Draw()`。
+- `HandleInput()`：改 WASD（大小写均可），去掉方向键双字节读取，保留防掉头。
+- `Init()`：速度调为 300。
+
+当前：蛇能吃食物、变长、加分；撞墙/撞自己结束，按 R 重开。闪烁、食物位置控制留到 Week5。

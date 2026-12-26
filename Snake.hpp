@@ -28,6 +28,7 @@ class Game{
     void HandleInput();
     void Spawnfood();
     void Checkfood();
+    void Checkdead();
     void Init();
     void Move();
     

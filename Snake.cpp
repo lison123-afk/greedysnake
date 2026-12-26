@@ -31,20 +31,18 @@ void Game::Draw(){
         }
         printf("\n");
     }
+    cout<<"the score is:"<<score;
 }
 void Game::HandleInput()
 {
 if(_kbhit())
 {
-    int k=_getch();
-    if(k==0 or k==224)
-    {
-        k=_getch();
+    char k=_getch();
         Dir nowdir=dir;
-        if(k==72)nowdir=Dir::Up;
-       else if(k==80)nowdir=Dir::Down;
-        else if (k==75)nowdir=Dir::Left;
-        else if (k==77)nowdir=Dir::Right;
+        if(k=='W' or k=='w')nowdir=Dir::Up;
+       else if(k=='S' or k=='s')nowdir=Dir::Down;
+        else if (k=='A' or k=='a')nowdir=Dir::Left;
+        else if (k=='D' or k=='d')nowdir=Dir::Right;
         if(dir == Dir::Up && nowdir!=Dir::Down)
         {
             dir=nowdir;
@@ -62,7 +60,7 @@ if(_kbhit())
             dir=nowdir;
         }
         
-    }
+    
 }
 
 }
@@ -94,6 +92,22 @@ void Game::Checkfood()
         snake.pop_back();
     }
 }
+void Game::Checkdead()
+{
+    auto head=snake.front();
+    if(head.x<=1 or head.x>=cfg.width or head.y<=1 or head.y>=cfg.height)
+    {
+        gameover=true;
+    }
+    for(size_t i=1;i<snake.size();i++)
+    {
+        if(head.x==snake[i].x and head.y==snake[i].y)
+        {
+            gameover=true;
+            break;
+        }
+    }
+}
 void Game::Init()
 {
 snake.clear();
@@ -101,7 +115,7 @@ snake.push_back({5,3});
 snake.push_back({4,3});
 snake.push_back({3,3});
 dir=Dir::Right;
-speed=150;
+speed=300;
 gameover=false;
 score=0;
 Spawnfood();
@@ -121,13 +135,30 @@ void Game::Move()
 }
 void Game::Run()
 {
-    while(!gameover)
-    {
-        HandleInput();
+    while(true)
+    { if(gameover)
+        {  printf("\n");
+            printf("game is over! press R to restart\n");
+            
+                char k=_getch();
+                if(k=='R' or k=='r')
+                {
+                    Init();
+                    
+                }
+                else return;
+                
+            
+            
+          
+        }
+     else{ HandleInput();
         Move();
         Checkfood();
+        Checkdead();
+        if(gameover)continue;
         Draw();
         Sleep(speed);
     }
 }
-
+}
